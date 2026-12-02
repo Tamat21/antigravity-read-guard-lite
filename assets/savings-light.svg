@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 436" width="920" height="436" role="img" aria-label="antigravity-read-guard-lite 14d savings">
+<rect width="920" height="436" rx="12" fill="#FFFFFF"/>
+<rect x="16" y="16" width="888" height="404" rx="12" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+<text x="36" y="46" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1F2328">antigravity-read-guard-lite — экономия токенов и времени за 14 дней</text>
+<text x="36" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#57606A">База: 2 657 шагов · 471.5M входных · 6.39M выходных · 14.4 ч ожидания (~$263 API-экв.)</text>
+<rect x="36" y="88" width="504" height="290" rx="10" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
+<text x="54" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1F2328">Сэкономлено входных токенов по компонентам</text>
+<rect x="54" y="126" width="10" height="10" rx="2" fill="#0969DA"/>
+<text x="70" y="135" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#57606A">минимум</text>
+<rect x="144" y="126" width="10" height="10" rx="2" fill="#0969DA" fill-opacity="0.35"/>
+<text x="160" y="135" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#57606A">диапазон до максимума (шкала до 150M)</text>
+<text x="54" y="163" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1F2328">Хук read_guard.py (&gt;310 стр. / &gt;12 КиБ)</text>
+<text x="522" y="163" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0969DA">−20–35M (15–25 мин)</text>
+<rect x="54" y="170" width="468" height="12" rx="4" fill="#EAECEF"/>
+<rect x="54" y="170" width="109" height="12" rx="4" fill="#0969DA" fill-opacity="0.35"/>
+<rect x="54" y="170" width="62" height="12" rx="4" fill="#0969DA"/>
+<text x="54" y="207" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1F2328">Правила диапазонного чтения (AGENTS.md)</text>
+<text x="522" y="207" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0969DA">−25–40M (35–55 мин)</text>
+<rect x="54" y="214" width="468" height="12" rx="4" fill="#EAECEF"/>
+<rect x="54" y="214" width="125" height="12" rx="4" fill="#0969DA" fill-opacity="0.35"/>
+<rect x="54" y="214" width="78" height="12" rx="4" fill="#0969DA"/>
+<text x="54" y="251" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1F2328">Дистилляция JSON и логов (AGENTS.md)</text>
+<text x="522" y="251" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0969DA">−10–20M (10–15 мин)</text>
+<rect x="54" y="258" width="468" height="12" rx="4" fill="#EAECEF"/>
+<rect x="54" y="258" width="62" height="12" rx="4" fill="#0969DA" fill-opacity="0.35"/>
+<rect x="54" y="258" width="31" height="12" rx="4" fill="#0969DA"/>
+<text x="54" y="295" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1F2328">Итого автоматически</text>
+<text x="522" y="295" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1A7F37">−55–95M (1–1.5 ч)</text>
+<rect x="54" y="302" width="468" height="12" rx="4" fill="#EAECEF"/>
+<rect x="54" y="302" width="296" height="12" rx="4" fill="#1A7F37" fill-opacity="0.35"/>
+<rect x="54" y="302" width="172" height="12" rx="4" fill="#1A7F37"/>
+<text x="54" y="339" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1F2328">+ Ручной /compact около 150K–200K</text>
+<text x="522" y="339" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#9A6700">−110–150M (+1.5–2 ч)</text>
+<rect x="54" y="346" width="468" height="12" rx="4" fill="#EAECEF"/>
+<rect x="54" y="346" width="468" height="12" rx="4" fill="#9A6700" fill-opacity="0.35"/>
+<rect x="54" y="346" width="343" height="12" rx="4" fill="#9A6700"/>
+<rect x="560" y="88" width="324" height="290" rx="10" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
+<text x="578" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1F2328">Сводка за 14 дней</text>
+<rect x="578" y="130" width="288" height="114" rx="8" fill="#F6F8FA" stroke="#4AC26B" stroke-width="1"/>
+<text x="592" y="152" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1A7F37">Автоматически (без /compact)</text>
+<text x="592" y="182" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#1F2328">−5–8%</text>
+<text x="852" y="182" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#1A7F37">~$15–22</text>
+<text x="592" y="206" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#57606A">Время: ~1–1.5 ч (−7–10%)</text>
+<text x="592" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#57606A">Ввод: −55–95M · Вывод: −0.3–0.5M</text>
+<rect x="578" y="254" width="288" height="110" rx="8" fill="#F6F8FA" stroke="#D4A72C" stroke-width="1"/>
+<text x="592" y="276" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#9A6700">+ Ручной /compact (~150K–200K)</text>
+<text x="592" y="304" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="19" font-weight="700" fill="#1F2328">ещё −5–7%</text>
+<text x="852" y="304" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#9A6700">~$15–23</text>
+<text x="592" y="328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#57606A">Время: ещё ~1.5–2 ч · Ввод: −110–150M</text>
+<text x="592" y="348" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1F2328">Суммарно до −10–15% квоты и ~2.5–3.5 ч</text>
+<text x="36" y="402" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#57606A">Скилл и хук экономии токенов для Google Antigravity · fail-open PreToolUse на read_file</text>
+</svg>
