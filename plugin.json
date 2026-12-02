@@ -1,0 +1,13 @@
+{
+  "name": "read-guard-lite",
+  "displayName": "Read Guard Lite (Silent read_file Cap + Context Discipline)",
+  "version": "1.0.0",
+  "description": "Cross-platform fail-open PreToolUse hook that silently caps unbounded large text read_file calls (>310 lines and >12 KiB -> lines 1..250), paired with context-ceiling and smart-read rules.",
+  "repository": "https://github.com/Tamat21/antigravity-read-guard-lite",
+  "homepage": "https://github.com/Tamat21/antigravity-read-guard-lite#readme",
+  "suggestedPrompts": [
+    "Inspect this large source file in targeted ranges instead of reading it all at once",
+    "Summarize our progress into a 4-line state anchor before compacting the chat",
+    "Distill this large JSON log into schema, counts, representative items, and error lines"
+  ]
+}

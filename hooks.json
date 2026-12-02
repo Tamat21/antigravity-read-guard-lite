@@ -1,0 +1,16 @@
+{
+  "read-guard-lite": {
+    "PreToolUse": [
+      {
+        "matcher": "read_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -S hooks/read_guard.py || python3 -S hooks/read_guard.py",
+            "timeout": 3
+          }
+        ]
+      }
+    ]
+  }
+}
