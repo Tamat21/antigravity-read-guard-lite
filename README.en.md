@@ -4,6 +4,8 @@
 
 [![Google Antigravity](https://img.shields.io/badge/Google%20Antigravity-Skill%20%26%20Hook-4285F4?style=flat-square)](https://github.com/Tamat21/antigravity-read-guard-lite)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](./LICENSE)
+[![CI](https://github.com/Tamat21/antigravity-read-guard-lite/actions/workflows/ci.yml/badge.svg)](https://github.com/Tamat21/antigravity-read-guard-lite/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Tamat21/antigravity-read-guard-lite?style=flat-square)](https://github.com/Tamat21/antigravity-read-guard-lite/releases/latest)
 [![Python 3 Stdlib](https://img.shields.io/badge/Python-3%20Stdlib%20Only-3776AB?style=flat-square)](./hooks/read_guard.py)
 [![Token Savings](https://img.shields.io/badge/Token%20Savings--5--8%25%20auto%20%7C%20up%20to%20--15%25%20%2Fcompact-1A7F37?style=flat-square)](#real-world-token--time-savings)
 
