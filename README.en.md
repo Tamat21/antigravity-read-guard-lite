@@ -1,0 +1,92 @@
+[Русский](./README.md) | **English**
+
+# antigravity-read-guard-lite
+
+[![Google Antigravity](https://img.shields.io/badge/Google%20Antigravity-Skill%20%26%20Hook-4285F4?style=flat-square)](https://github.com/Tamat21/antigravity-read-guard-lite)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](./LICENSE)
+[![Python 3 Stdlib](https://img.shields.io/badge/Python-3%20Stdlib%20Only-3776AB?style=flat-square)](./hooks/read_guard.py)
+[![Token Savings](https://img.shields.io/badge/Token%20Savings--5--8%25%20auto%20%7C%20up%20to%20--15%25%20%2Fcompact-1A7F37?style=flat-square)](#real-world-token--time-savings)
+
+**`antigravity-read-guard-lite` is a token-saving skill, `PreToolUse` hook, and plugin for Google Antigravity.** When the agent calls `read_file` on a large text file (`>310` lines and `>12 KiB`) without `StartLine`, `EndLine`, or `ByteOffset`, the hook silently caps the call to lines `1..250` using Antigravity's `overwrite` contract — keeping context lean and cutting token waste automatically.
+
+## Real-World Token & Time Savings
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/savings-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/savings-light.svg">
+  <img alt="antigravity-read-guard-lite 14-day token and time savings chart for Google Antigravity" src="./assets/savings-dark.svg" width="100%">
+</picture>
+
+Estimated over 14 days from production `gemini-4-neon-xhigh` logs (`2,657` model steps, `471.5M` input tokens, `6.39M` output tokens, `14.4h` pure generation wait, `~$263` API-equivalent).
+
+| Component | Input Tokens | Output Tokens | Quota (API-equiv.) | Wait Time |
+| :--- | :--- | :--- | :--- | :--- |
+| `read_guard.py` hook (`read_file` >310 lines & >12 KiB -> `1..250`) | `−20–35M` | `~0` | `−2–3% (~$4–7)` | `~15–25 min` |
+| Smart range & direct edit rules (`rules/AGENTS.md`) | `−25–40M` | `−0.3–0.5M` | `−3–4% (~$8–12)` | `~35–55 min` |
+| Large JSON & log distillation (`rules/AGENTS.md`) | `−10–20M` | `~0` | `−1–1.5% (~$3–4)` | `~10–15 min` |
+| **Total automatic (no manual `/compact`)** | **`−55–95M`** | **`−0.3–0.5M`** | **`−5–8% (~$15–22)`** | **`~1–1.5h (−7–10%)`** |
+| *Plus manual `/compact` around `150K–200K`* | *extra `−110–150M`* | *`~0`* | *extra `−5–7% (~$15–23)`* | *extra `~1.5–2h`* |
+
+## How the Hook Works
+
+- **Trigger**: `read_file` called without `StartLine`, `EndLine`, and `ByteOffset` on a file `>310` lines and `>12 KiB`.
+- **Action**: outputs `{"decision":"allow","overwrite":{"StartLine":1,"EndLine":250}}` in the same turn without denying or adding round trips.
+- **Safety & exemptions**: always fails open (`{"decision":"allow"}`) on parse/IO errors, skips `SKILL.md`, `GEMINI.md`, `AGENTS.md`, `AGENTS.local.md`, `CLAUDE.md`, media/binary/archive extensions, and files containing NUL bytes in the first `4 KiB`.
+- **Environment overrides**: configure via `READ_GUARD_CAP_LINES` (`250`), `READ_GUARD_TRIGGER_LINES` (`310`), `READ_GUARD_MIN_BYTES` (`12288`), or disable with `READ_GUARD_DISABLED=1`.
+
+## Installation
+
+**Requirements:** Google Antigravity and Python 3 (standard library only).
+
+### Global Plugin (Recommended)
+
+**Windows (PowerShell):**
+
+```powershell
+$pluginsDir = Join-Path $HOME ".gemini\config\plugins"
+New-Item -ItemType Directory -Force -Path $pluginsDir | Out-Null
+git clone https://github.com/Tamat21/antigravity-read-guard-lite.git (Join-Path $pluginsDir "read-guard-lite")
+Set-Location (Join-Path $pluginsDir "read-guard-lite")
+python -m unittest discover -s test -v
+```
+
+**macOS / Linux:**
+
+```bash
+mkdir -p ~/.gemini/config/plugins
+git clone https://github.com/Tamat21/antigravity-read-guard-lite.git ~/.gemini/config/plugins/read-guard-lite
+cd ~/.gemini/config/plugins/read-guard-lite
+python3 -m unittest discover -s test -v
+```
+
+### Workspace Plugin (Per Project)
+
+```bash
+mkdir -p .agents/plugins
+git clone https://github.com/Tamat21/antigravity-read-guard-lite.git .agents/plugins/read-guard-lite
+cd .agents/plugins/read-guard-lite
+python3 -m unittest discover -s test -v
+```
+
+## Google Antigravity Token-Saving Suite
+
+| Repository | Focus | Verified Impact |
+| :--- | :--- | :--- |
+| [antigravity-codemode](https://github.com/Tamat21/antigravity-codemode) | QuickJS WASM REPL + lazy MCP gateway | `−24.9%` turns, `−12.6%` quota, `~2.7–4.1h` saved / 10 days |
+| [antigravity-lean-coding](https://github.com/Tamat21/antigravity-lean-coding) | Minimal complete diffs + zero re-reads | `−18.6%` cost, `−20.5%` time, `−32.7%` code/test volume |
+| [antigravity-read-guard-lite](https://github.com/Tamat21/antigravity-read-guard-lite) | Silent `PreToolUse` `read_file` cap + context rules | `−5–8%` quota & `~1–1.5h` auto (`−10–15%` with `/compact`) |
+
+## FAQ
+
+**Can this hook block the agent or break reading rule/skill files?**
+No. It never emits `"deny"`, always fails open on errors, and explicitly exempts `SKILL.md`, `GEMINI.md`, `AGENTS.md`, `AGENTS.local.md`, `CLAUDE.md`, and binary/media files.
+
+**What happens when the agent actually needs lines past 250?**
+Explicit ranged reads (`StartLine`, `EndLine`, or `ByteOffset`) pass straight through untouched.
+
+**Does it work on macOS, Linux, and Windows?**
+Yes. `hooks.json` invokes `python -S hooks/read_guard.py || python3 -S hooks/read_guard.py`, and `read_guard.py` exits early if `python` points to Python 2 so `python3` handles it.
+
+## License
+
+[MIT](./LICENSE)

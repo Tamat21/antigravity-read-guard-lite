@@ -1,5 +1,12 @@
 # antigravity-read-guard-lite
 
+**Русский** | [English](./README.en.md)
+
+[![Google Antigravity](https://img.shields.io/badge/Google%20Antigravity-Skill%20%26%20Hook-4285F4?style=flat-square)](https://github.com/Tamat21/antigravity-read-guard-lite)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](./LICENSE)
+[![Python 3 Stdlib](https://img.shields.io/badge/Python-3%20Stdlib%20Only-3776AB?style=flat-square)](./hooks/read_guard.py)
+[![Экономия токенов](https://img.shields.io/badge/%D0%AD%D0%BA%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F--5--8%25%20%D0%B0%D0%B2%D1%82%D0%BE%20%7C%20%D0%B4%D0%BE%20--15%25%20%D1%81%20%2Fcompact-1A7F37?style=flat-square)](#реальные-показатели-экономии)
+
 Кроссплатформенный плагин с хуком `PreToolUse`, правилом работы с контекстом и скиллом `read-guard-lite` для экономии токенов и времени в Google Antigravity.
 
 Когда агент вызывает `read_file` для большого текстового файла без указания диапазона строк, хук автоматически подставляет `StartLine: 1` и `EndLine: 250` через контракт `overwrite`. Файл не блокируется: агент получает первые 250 строк вместо нескольких мегабайт текста в контексте, а дальше добирает нужные диапазоны по поиску. Это замедляет рост контекста и сокращает лишние прогоны генерации.
@@ -22,7 +29,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/savings-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/savings-light.svg">
-  <img alt="График реальной экономии токенов и времени antigravity-read-guard-lite" src="./assets/savings-dark.svg" width="100%">
+  <img alt="График экономии токенов и времени antigravity-read-guard-lite для Google Antigravity (token-saving skill & hook)" src="./assets/savings-dark.svg" width="100%">
 </picture>
 
 Расчёт выполнен за 14 дней по логам работы на `gemini-4-neon-xhigh` (`2 657` шагов модели, `471.5M` входных токенов, `6.39M` выходных, `14.4 ч` чистого ожидания генерации, эквивалент `~$263` по API-прайсу).
@@ -44,7 +51,9 @@ antigravity-read-guard-lite/
 ├── plugin.json                     # Манифест плагина Antigravity
 ├── hooks.json                      # Регистрация PreToolUse-хука на read_file
 ├── LICENSE                         # Лицензия MIT
-├── README.md                       # Документация и инструкция по установке
+├── README.md                       # Документация и инструкция по установке (RU)
+├── README.en.md                    # Документация на английском (EN)
+├── CHANGELOG.md                    # История версий
 ├── assets/
 │   ├── savings-dark.svg            # График экономии для тёмной темы GitHub
 │   └── savings-light.svg           # График экономии для светлой темы GitHub
@@ -112,9 +121,13 @@ python3 -m unittest discover -s test -v
 | `READ_GUARD_MIN_BYTES` | `12288` | Минимальный размер файла в байтах для проверки строк (минимум `1024`) |
 | `READ_GUARD_DISABLED` | не задано | Значение `1`, `true`, `yes` или `on` отключает обрезку |
 
-## Совместимость
+## Серия скиллов экономии токенов для Google Antigravity
 
-Плагин полностью автономен и не требует сторонних библиотек. Если нужно, его удобно использовать в паре с [antigravity-codemode](https://github.com/Tamat21/antigravity-codemode) для пакетной обработки файлов в QuickJS-песочнице и с [antigravity-lean-coding](https://github.com/Tamat21/antigravity-lean-coding) для строгих правил правки кода.
+| Репозиторий | Задача | Подтверждённый эффект |
+| :--- | :--- | :--- |
+| [antigravity-codemode](https://github.com/Tamat21/antigravity-codemode) | QuickJS WASM REPL и ленивый MCP-шлюз | `−24.9%` ходов, `−12.6%` квоты, `~2.7–4.1 ч` за 10 дней |
+| [antigravity-lean-coding](https://github.com/Tamat21/antigravity-lean-coding) | Минимальные полные правки без лишних чтений | `−18.6%` стоимости, `−20.5%` времени, `−32.7%` кода и тестов |
+| [antigravity-read-guard-lite](https://github.com/Tamat21/antigravity-read-guard-lite) | Тихий `PreToolUse`-хук на `read_file` и правила контекста | `−5–8%` квоты и `~1–1.5 ч` авто (`−10–15%` с `/compact`) |
 
 ## Решение проблем
 
@@ -125,6 +138,17 @@ python3 -m unittest discover -s test -v
 ```bash
 echo '{"toolCall":{"name":"read_file","args":{"Path":"README.md"}}}' | python3 -S hooks/read_guard.py
 ```
+
+## Частые вопросы (FAQ)
+
+**Может ли хук заблокировать чтение файла или сломать загрузку `SKILL.md` и `AGENTS.md`?**
+Нет. Скрипт всегда отвечает `allow`, при любой ошибке пропускает вызов без правки, а файлы `SKILL.md`, `GEMINI.md`, `AGENTS.md`, `AGENTS.local.md`, `CLAUDE.md` и бинарные расширения вынесены в исключения.
+
+**Что делать, если агенту действительно нужны строки после 250-й?**
+Любой вызов `read_file` с явно заданными `StartLine`, `EndLine` или `ByteOffset` проходит без изменений.
+
+**Работает ли плагин на macOS и Linux?**
+Да. В `hooks.json` прописан перебор `python -S hooks/read_guard.py || python3 -S hooks/read_guard.py`, а скрипт сразу уступает `python3`, если `python` указывает на вторую ветку.
 
 ## Лицензия
 
