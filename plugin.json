@@ -1,8 +1,8 @@
 {
   "name": "read-guard-lite",
   "displayName": "Read Guard Lite (Silent read_file Cap + Context Discipline)",
-  "version": "1.0.0",
-  "description": "Token-saving Read Guard Lite skill, PreToolUse hook, and plugin for Google Antigravity: silently caps unbounded large text read_file calls (>310 lines and >12 KiB -> 1..250) and keeps context compact.",
+  "version": "1.1.0",
+  "description": "Token-saving Read Guard Lite skill, PreToolUse hook, and plugin for Google Antigravity: silently caps unbounded or wide (>350 lines) large text read_file calls to 250 lines and byte-caps temporary spill files (~12 KiB).",
   "repository": "https://github.com/Tamat21/antigravity-read-guard-lite",
   "homepage": "https://github.com/Tamat21/antigravity-read-guard-lite#readme",
   "suggestedPrompts": [

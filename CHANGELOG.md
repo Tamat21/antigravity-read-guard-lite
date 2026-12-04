@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.0] - 2026-12-04
+
+### Added
+- Wide explicit-range and open-ended capping in `hooks/read_guard.py`: explicit `read_file` spans wider than `350` lines (such as `1..800`) or open-ended `StartLine` calls with `>350` remaining lines on large text files (`>12 KiB`, `>310` lines) are now silently narrowed to `250` lines (`StartLine + 249`), while narrow ranges (`<=350` lines), short tail reads, and `ByteOffset` calls pass untouched.
+- Byte-budget capping (`12 KiB` default) specifically for temporary tool spill files (`agy-codemode/out-*.txt` and `.system_generated/steps/*/output.txt`), catching fat-line dumps even when total line count is below `310`.
+- New environment overrides: `READ_GUARD_MAX_SPAN` (default `350`) and `READ_GUARD_SPILL_BYTES` (default `12288`).
+- Expanded `unittest` coverage in `test/test_read_guard.py` (12 tests covering wide ranges, offset spans, tail reads, spill byte caps, and env overrides).
+
 ## [1.0.0] - 2026-12-02
 
 ### Added

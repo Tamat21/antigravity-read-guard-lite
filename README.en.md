@@ -9,7 +9,7 @@
 [![Python 3 Stdlib](https://img.shields.io/badge/Python-3%20Stdlib%20Only-3776AB?style=flat-square)](./hooks/read_guard.py)
 [![Token Savings](https://img.shields.io/badge/Token%20Savings--5--8%25%20auto%20%7C%20up%20to%20--15%25%20%2Fcompact-1A7F37?style=flat-square)](#real-world-token--time-savings)
 
-**`antigravity-read-guard-lite` is a token-saving skill, `PreToolUse` hook, and plugin for Google Antigravity.** When the agent calls `read_file` on a large text file (`>310` lines and `>12 KiB`) without `StartLine`, `EndLine`, or `ByteOffset`, the hook silently caps the call to lines `1..250` using Antigravity's `overwrite` contract — keeping context lean and cutting token waste automatically.
+**`antigravity-read-guard-lite` is a token-saving skill, `PreToolUse` hook, and plugin for Google Antigravity.** When the agent calls `read_file` on a large text file (`>310` lines and `>12 KiB`) without bounds, with an open-ended `StartLine` (`>350` remaining lines), or with a wide explicit range (`>350` lines such as `1..800`), the hook silently narrows it to a `250`-line window using Antigravity's `overwrite` contract. Temporary tool spill files (`agy-codemode/out-*.txt`, `.system_generated/steps/*/output.txt`) are additionally capped to a `12 KiB` byte budget.
 
 ## Real-World Token & Time Savings
 
@@ -31,10 +31,10 @@ Estimated over 14 days from production `gemini-4-neon-xhigh` logs (`2,657` model
 
 ## How the Hook Works
 
-- **Trigger**: `read_file` called without `StartLine`, `EndLine`, and `ByteOffset` on a file `>310` lines and `>12 KiB`.
-- **Action**: outputs `{"decision":"allow","overwrite":{"StartLine":1,"EndLine":250}}` in the same turn without denying or adding round trips.
+- **Trigger**: `read_file` without `ByteOffset` on a large text file (`>310` lines and `>12 KiB`) when unbounded, open-ended with `>350` remaining lines, or explicitly wider than `350` lines — plus temporary spill files (`agy-codemode/out-*.txt`, `.system_generated/steps/*/output.txt`) exceeding `12 KiB`. Narrow ranges (`<=350` lines) and short tail reads pass untouched.
+- **Action**: outputs `{"decision":"allow","overwrite":{"StartLine":1,"EndLine":250}}` (or narrows `EndLine` to `StartLine + 249` / spill byte budget) in the same turn without denying or adding round trips.
 - **Safety & exemptions**: always fails open (`{"decision":"allow"}`) on parse/IO errors, skips `SKILL.md`, `GEMINI.md`, `AGENTS.md`, `AGENTS.local.md`, `CLAUDE.md`, media/binary/archive extensions, and files containing NUL bytes in the first `4 KiB`.
-- **Environment overrides**: configure via `READ_GUARD_CAP_LINES` (`250`), `READ_GUARD_TRIGGER_LINES` (`310`), `READ_GUARD_MIN_BYTES` (`12288`), or disable with `READ_GUARD_DISABLED=1`.
+- **Environment overrides**: configure via `READ_GUARD_CAP_LINES` (`250`), `READ_GUARD_TRIGGER_LINES` (`310`), `READ_GUARD_MIN_BYTES` (`12288`), `READ_GUARD_MAX_SPAN` (`350`), `READ_GUARD_SPILL_BYTES` (`12288`), or disable with `READ_GUARD_DISABLED=1`.
 
 ## Installation
 

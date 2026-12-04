@@ -18,6 +18,8 @@ def run_hook(stdin_text, extra_env=None):
         "READ_GUARD_CAP_LINES",
         "READ_GUARD_TRIGGER_LINES",
         "READ_GUARD_MIN_BYTES",
+        "READ_GUARD_MAX_SPAN",
+        "READ_GUARD_SPILL_BYTES",
     ):
         env.pop(key, None)
     if extra_env:
@@ -67,13 +69,90 @@ class ReadGuardTests(unittest.TestCase):
             {"decision": "allow", "overwrite": {"StartLine": 1, "EndLine": 250}},
         )
 
-    def test_allows_explicit_ranges(self):
+    def test_allows_narrow_explicit_ranges_and_byte_offset(self):
         big = self._write_lines("large.txt", 400)
-        for extra in ({"StartLine": 1}, {"EndLine": 100}, {"ByteOffset": 10}):
+        for extra in (
+            {"StartLine": 1, "EndLine": 350},
+            {"StartLine": 200},
+            {"StartLine": 300, "EndLine": 800},
+            {"EndLine": 100},
+            {"ByteOffset": 10},
+        ):
             with self.subTest(extra=extra):
                 res = run_hook(make_payload(big, extra_args=extra))
                 self.assertEqual(res.returncode, 0)
                 self.assertEqual(json.loads(res.stdout), {"decision": "allow"})
+
+    def test_caps_wide_explicit_ranges_and_open_ended_reads(self):
+        huge = self._write_lines("huge.rs", 1000)
+        cases = [
+            ({"StartLine": 1, "EndLine": 800}, {"EndLine": 250}),
+            ({"StartLine": 100, "EndLine": 800}, {"EndLine": 349}),
+            ({"StartLine": 1}, {"EndLine": 250}),
+            ({"StartLine": 50}, {"EndLine": 299}),
+            ({"EndLine": 800}, {"StartLine": 1, "EndLine": 250}),
+        ]
+        for extra, expected_overwrite in cases:
+            with self.subTest(extra=extra):
+                res = run_hook(make_payload(huge, extra_args=extra))
+                self.assertEqual(res.returncode, 0)
+                self.assertEqual(
+                    json.loads(res.stdout),
+                    {"decision": "allow", "overwrite": expected_overwrite},
+                )
+
+    def test_caps_spill_files_by_byte_budget(self):
+        # 50 fat lines x ~800 bytes (~40 KiB) — below 310 lines, still capped for spill files
+        spill_cm = self._write_lines("agy-codemode/out-1796192462287-4un4ju.txt", 50, line_text="x" * 794)
+        spill_step = self._write_lines(".system_generated/steps/9/output.txt", 50, line_text="y" * 794)
+
+        for path in (spill_cm, spill_step):
+            with self.subTest(path=str(path), mode="unbounded"):
+                res = run_hook(make_payload(path))
+                self.assertEqual(res.returncode, 0)
+                data = json.loads(res.stdout)
+                self.assertEqual(data["decision"], "allow")
+                self.assertEqual(data["overwrite"]["StartLine"], 1)
+                self.assertLessEqual(data["overwrite"]["EndLine"], 16)
+                self.assertGreaterEqual(data["overwrite"]["EndLine"], 14)
+
+            with self.subTest(path=str(path), mode="wide_1_800"):
+                res = run_hook(make_payload(path, extra_args={"StartLine": 1, "EndLine": 800}))
+                self.assertEqual(res.returncode, 0)
+                data = json.loads(res.stdout)
+                self.assertEqual(data["decision"], "allow")
+                self.assertNotIn("StartLine", data["overwrite"])
+                self.assertLessEqual(data["overwrite"]["EndLine"], 16)
+
+            with self.subTest(path=str(path), mode="small_slice_allowed"):
+                res = run_hook(make_payload(path, extra_args={"StartLine": 1, "EndLine": 5}))
+                self.assertEqual(res.returncode, 0)
+                self.assertEqual(json.loads(res.stdout), {"decision": "allow"})
+
+        # Single-line giant spill file cannot be reduced by EndLine -> allow without useless rewrite
+        single_line = self._write_lines("agy-codemode/out-single.txt", 1, line_text="z" * 20000)
+        res = run_hook(make_payload(single_line))
+        self.assertEqual(res.returncode, 0)
+        self.assertEqual(json.loads(res.stdout), {"decision": "allow"})
+
+    def test_max_span_and_spill_bytes_env_overrides(self):
+        huge = self._write_lines("env_huge.py", 600)
+        res = run_hook(
+            make_payload(huge, extra_args={"StartLine": 1, "EndLine": 450}),
+            extra_env={"READ_GUARD_MAX_SPAN": "500"},
+        )
+        self.assertEqual(res.returncode, 0)
+        self.assertEqual(json.loads(res.stdout), {"decision": "allow"})
+
+        spill = self._write_lines("agy-codemode/out-env.txt", 30, line_text="a" * 500)
+        res_spill = run_hook(
+            make_payload(spill),
+            extra_env={"READ_GUARD_SPILL_BYTES": "4096"},
+        )
+        self.assertEqual(res_spill.returncode, 0)
+        data = json.loads(res_spill.stdout)
+        self.assertEqual(data["overwrite"]["StartLine"], 1)
+        self.assertLessEqual(data["overwrite"]["EndLine"], 8)
 
     def test_allows_small_or_short_files(self):
         short_but_wide = self._write_lines("short.txt", 200, line_text="a" * 100)
