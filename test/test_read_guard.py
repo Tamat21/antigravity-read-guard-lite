@@ -104,9 +104,10 @@ class ReadGuardTests(unittest.TestCase):
     def test_caps_spill_files_by_byte_budget(self):
         # 50 fat lines x ~800 bytes (~40 KiB) — below 310 lines, still capped for spill files
         spill_cm = self._write_lines("agy-codemode/out-1796192462287-4un4ju.txt", 50, line_text="x" * 794)
+        spill_cmd = self._write_lines("agy-codemode/cmd-1796192462287-ab12cd.log", 50, line_text="w" * 794)
         spill_step = self._write_lines(".system_generated/steps/9/output.txt", 50, line_text="y" * 794)
 
-        for path in (spill_cm, spill_step):
+        for path in (spill_cm, spill_cmd, spill_step):
             with self.subTest(path=str(path), mode="unbounded"):
                 res = run_hook(make_payload(path))
                 self.assertEqual(res.returncode, 0)

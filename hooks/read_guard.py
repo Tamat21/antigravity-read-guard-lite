@@ -95,7 +95,10 @@ def _resolve_path(path_arg, cwd):
 def _is_spill_file(filepath):
     norm = filepath.replace("\\", "/").lower()
     base = os.path.basename(norm)
-    if "/agy-codemode/" in norm and base.startswith("out-") and base.endswith(".txt"):
+    if "/agy-codemode/" in norm and (
+        (base.startswith("out-") and base.endswith(".txt"))
+        or (base.startswith("cmd-") and base.endswith(".log"))
+    ):
         return True
     if "/.system_generated/steps/" in norm and base == "output.txt":
         return True

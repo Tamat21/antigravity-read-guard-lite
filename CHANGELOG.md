@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.1.1] - 2026-12-05
+
+### Fixed
+- Added `agy-codemode/cmd-*.log` to `_is_spill_file()` in `hooks/read_guard.py` so oversized command overflow logs written by `antigravity-codemode` receive the same `12 KiB` byte-budget cap as `out-*.txt` and `steps/*/output.txt`.
+
 ## [1.1.0] - 2026-12-04
 
 ### Added
